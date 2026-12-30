@@ -22,6 +22,7 @@
   .live-badge{background:#16351f;color:var(--live);border:1px solid #2c6b3c;border-radius:6px;padding:2px 7px;font-size:.68rem;font-weight:700;}
   .live-badge.off{background:#3a1f16;color:#ff8a65;border-color:#6b352c;}
   .updated{font-size:.72rem;color:var(--muted);margin-bottom:14px;}
+  .warn{color:#f0d999;font-size:.78rem;margin-bottom:12px;} .warn:empty{display:none;}
   .refresh{background:#232833;color:var(--text);border:1px solid var(--border);border-radius:20px;
     padding:6px 14px;font-size:.8rem;font-family:inherit;display:flex;align-items:center;gap:6px;}
   .refresh:active{background:#2d333f;}
@@ -76,24 +77,25 @@
   <button class="refresh" id="refreshBtn"><span class="ic">🔄</span> 새로고침</button>
 </header>
 <div class="updated" id="updated">시세 불러오는 중…</div>
+<div class="warn" id="warn"></div>
 
 <div class="now" id="nowCards">
   <div class="pcard"><div class="lhs"><span class="dot" style="background:var(--gold)"></span>
     <div><div class="nm g">금</div><div class="en">Gold · XAU</div></div></div>
     <div class="rhs"><div class="val g" id="gVal">—</div><div class="unit">USD / troy oz</div><div class="st" id="gSt">…</div></div></div>
   <div class="pcard"><div class="lhs"><span class="dot" style="background:var(--silver)"></span>
-    <div><div class="nm s">은</div><div class="en">Silver · XAG</div></div></div>
-    <div class="rhs"><div class="val s" id="sVal">—</div><div class="unit">USD / troy oz</div><div class="st" id="sSt">…</div></div></div>
+    <div><div class="nm s">은</div><div class="en">Silver · 상하이 Ag(T+D)</div></div></div>
+    <div class="rhs"><div class="val s" id="sVal">—</div><div class="unit">CNY / kg</div><div class="st" id="sSt">…</div></div></div>
   <div class="pcard"><div class="lhs"><span class="dot" style="background:var(--copper)"></span>
-    <div><div class="nm c">동</div><div class="en">Copper · XCU</div></div></div>
+    <div><div class="nm c">동</div><div class="en">Copper · COMEX</div></div></div>
     <div class="rhs"><div class="val c" id="cVal">—</div><div class="unit">USD / tonne</div><div class="st" id="cSt">…</div></div></div>
 </div>
 
-<div class="section-t">⚖️ 단위 환산 (oz ↔ 톤)</div>
+<div class="section-t">⚖️ 단위 환산</div>
 <div class="card conv">
   <div class="ratio">1 톤 = 32,150.7 troy oz &nbsp;(1 troy oz = 31.1035 g)</div>
   <div class="row"><span class="cn g">금</span><span class="cvm" id="gOz">— / oz</span><span class="cv" id="gT">→ — / 톤</span></div>
-  <div class="row"><span class="cn s">은</span><span class="cvm" id="sOz">— / oz</span><span class="cv" id="sT">→ — / 톤</span></div>
+  <div class="row"><span class="cn s">은</span><span class="cvm" id="sKg">— / kg</span><span class="cv" id="sT">→ — / 톤</span></div>
   <div class="row"><span class="cn c">동</span><span class="cvm" id="cT">— / 톤</span><span class="cv" id="cOz">→ — / oz</span></div>
 </div>
 
@@ -113,13 +115,13 @@
     <button class="btn" onclick="downloadJSON()">⬇️ JSON</button>
   </div>
   <div class="table-wrap"><table>
-    <thead><tr><th>월</th><th class="g">금</th><th class="s">은</th><th class="c">동</th></tr></thead>
+    <thead><tr><th>월</th><th class="g">금<br>$/oz</th><th class="s">은<br>¥/kg</th><th class="c">동<br>$/톤</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table></div>
-  <div class="est">* 금·은은 실시간, 과거 월별 및 동(구리)은 근사 추정치입니다.</div>
+  <div class="est">* 월별 값은 일별 종가의 월평균이며, 끝난 달은 자동으로 추가됩니다.</div>
 </div>
 
-<div class="disclaimer">⚠️ 금·은 실시간: gold-api.com. 동(구리)은 무료 실시간 API가 제한적이라 추정치입니다. 투자 판단용이 아닙니다.</div>
+<div class="disclaimer">⚠️ 금·동은 실시간, 은은 상하이금거래소 시세를 약 1시간마다 갱신합니다. 상하이 은값은 국제 시세(USD/oz)와 다르고, 동은 COMEX 환산이라 LME와 다를 수 있습니다. 투자 판단용이 아닙니다.</div>
 
 <div id="installBar">
   <span>📲 홈 화면에 앱으로 설치할 수 있어요</span>
@@ -127,7 +129,7 @@
 </div>
 
 <footer>
-  출처: <a href="https://gold-api.com/" target="_blank">gold-api.com</a> · LME<br>
+  출처: <a href="https://gold-api.com/" target="_blank">gold-api.com</a> · <a href="https://www.sge.com.cn/sjzx/mrhq" target="_blank">상하이금거래소</a> · <a href="https://finance.yahoo.com/quote/GC=F/" target="_blank">Yahoo Finance</a><br>
   <span id="foot"></span>
 </footer>
 

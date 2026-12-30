@@ -1,7 +1,7 @@
 {
   "name": "금·은·동 실시간 시세",
   "short_name": "금은동시세",
-  "description": "금·은 실시간 시세와 동(구리)·과거 추이, oz↔톤 환산을 보여주는 앱",
+  "description": "금·동 실시간 시세와 상하이금거래소 은 시세, 월별 추이, 단위 환산을 보여주는 앱",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
