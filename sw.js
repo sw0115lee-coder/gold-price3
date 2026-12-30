@@ -1,5 +1,5 @@
 // 금·은·동 PWA Service Worker
-const CACHE = "geumeundong-v2";
+const CACHE = "geumeundong-v3";
 const SHELL = [
   "./",
   "./index.html",
