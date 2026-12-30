@@ -31,13 +31,13 @@ async function fetchPrice(sym){
 let latest = {};
 async function refresh(){
   const btn = $("refreshBtn"); btn.classList.add("spin");
-  const [data,g,c] = await Promise.all([fetchData(), fetchPrice("XAU").catch(()=>null), fetchPrice("HG").catch(()=>null)]);
+  const [data,g,c] = await Promise.all([fetchData(), fetchPrice("XAU").catch(()=>null), null]);
   if(data){ HIST = data.months; latest = data.latest; }
   const old = k => latest[k] ? `최근 종가 (${latest[k].at.slice(5)})` : "조회 실패";
   LIVE.gold = g!=null ? +g.toFixed(2) : latest.gold?.price ?? null;
   LIVE.copper = c!=null ? Math.round(c*LB_PER_TONNE) : latest.copper?.price ?? null;
   LIVE.silver = latest.silver?.price ?? null;
-  LIVE.ok = g!=null && c!=null;
+  LIVE.ok = g!=null;
   setStatus("gSt", g!=null?"실시간":old("gold"), g!=null);
   setStatus("cSt", c!=null?"실시간 (COMEX 환산)":old("copper"), c!=null);
   setStatus("sSt", latest.silver?`상하이 현지 ${latest.silver.at.slice(5)} 기준`:"조회 실패", !!latest.silver);
